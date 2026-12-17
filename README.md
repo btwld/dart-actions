@@ -224,17 +224,17 @@ For each package:
 
 **Path:** `private-deps/action.yml`
 
-Lets CI fetch private btwld repositories (for example a `git:` dependency in
-`pubspec.yaml`) with a short-lived, read-only GitHub App token. See
-[private-deps/README.md](private-deps/README.md).
+Use a short-lived, read-only GitHub App token to fetch private Git dependencies
+from `pubspec.yaml`. See the [setup and usage guide](private-deps/README.md).
 
 ```yaml
 - name: Read private dependencies
   uses: btwld/dart-actions/private-deps@main
   with:
-    app-id: ${{ vars.CI_APP_ID }}
-    private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
-    repositories: glitch
+    app-id: ${{ vars.DEPENDENCY_APP_ID }}
+    private-key: ${{ secrets.DEPENDENCY_APP_PRIVATE_KEY }}
+    owner: example-org
+    repositories: example-package
 ```
 
 ---
