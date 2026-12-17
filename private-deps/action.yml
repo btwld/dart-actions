@@ -1,18 +1,18 @@
-name: Private btwld dependencies
+name: Private Git dependencies
 description: >-
-  Mint a short-lived, read-only GitHub App token for named private btwld
-  repositories and let git (and so `pub get`) fetch them over HTTPS.
+  Fetch private Git dependencies over HTTPS with a short-lived, read-only
+  GitHub App token.
 inputs:
   app-id:
-    description: ID of the btwld CI GitHub App (org variable `CI_APP_ID`).
+    description: ID of the GitHub App installed on the dependency repositories.
     required: true
   private-key:
-    description: Private key of the btwld CI GitHub App (org secret `CI_APP_PRIVATE_KEY`).
+    description: Private key of the GitHub App, supplied as an Actions secret.
     required: true
   repositories:
     description: >-
-      Private btwld repositories to read, by name, separated by commas or
-      newlines (for example `glitch`). The token covers only these.
+      Repository names under the specified owner, separated by commas or
+      newlines (for example `example-package`). The token covers only these.
     required: true
   owner:
     description: Organization that owns the repositories.
@@ -34,8 +34,8 @@ runs:
       run: |
         set -euo pipefail
         missing=()
-        [[ -n "$APP_ID" ]] || missing+=('app-id (org variable CI_APP_ID)')
-        [[ -n "$PRIVATE_KEY" ]] || missing+=('private-key (org secret CI_APP_PRIVATE_KEY)')
+        [[ -n "$APP_ID" ]] || missing+=('app-id')
+        [[ -n "$PRIVATE_KEY" ]] || missing+=('private-key')
         [[ -n "${REPOSITORIES//[[:space:],]/}" ]] || missing+=('repositories')
         if (( ${#missing[@]} )); then
           printf '::error::Missing input: %s\n' "${missing[@]}"
